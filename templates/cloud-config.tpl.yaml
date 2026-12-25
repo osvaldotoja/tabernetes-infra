@@ -1,0 +1,58 @@
+#cloud-config
+# https://www.akamai.com/cloud/guides/install-and-update-software-with-cloud-init/
+
+package_update: true
+# not today:
+# package_upgrade: true
+package_reboot_if_required: true
+
+timezone: 'America/New_York'
+hostname: ${LINODE_NAME}
+
+packages:
+  - btop
+  - ca-certificates
+  - curl
+  - git
+  - jq
+  - ncdu
+  - ssh-import-id
+  - tree
+  - ufw
+  - unzip
+
+users:
+  - default
+  - name: $USER
+    groups:
+      - sudo
+    sudo:
+      - ALL=(ALL) NOPASSWD:ALL
+    shell: /bin/bash
+    ${SSH_CONFIG}
+  - name: $VM_USER
+    groups:
+      - sudo
+    sudo:
+      - ALL=(ALL) NOPASSWD:ALL
+    shell: /bin/bash
+    ${SSH_CONFIG}
+
+write_files:
+  - path: /run/scripts/setup-script.sh
+    content: |
+      #!/bin/bash
+
+      echo 'Script executed successfully!' >> /run/testing.txt
+    permissions: '0755'
+
+runcmd:
+  - echo "127.0.0.1 ${LINODE_NAME}" >> /etc/hosts
+  - sed -i '/PermitRootLogin/d' /etc/ssh/sshd_config
+  - echo "PermitRootLogin no" >> /etc/ssh/sshd_config
+  - systemctl restart sshd
+  - add-apt-repository ppa:xtradeb/apps -y
+  - apt update
+  - apt install chromium -y
+  - [ sh, "/run/scripts/setup-script.sh" ]
+

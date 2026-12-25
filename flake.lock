@@ -1,0 +1,85 @@
+{
+  "nodes": {
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1797460341,
+        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_2": {
+      "locked": {
+        "lastModified": 1795234589,
+        "narHash": "sha256-f/VVvxf5RsQgWVhUtefoca5ktVg0DA2bnkMOcmSnozo=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "2786a2a72088ecf32aea5b3ec52099e6a7cff78f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "nixpkgs": "nixpkgs",
+        "tabernetes": "tabernetes"
+      }
+    },
+    "tabc": {
+      "inputs": {
+        "nixpkgs": [
+          "tabernetes",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796835308,
+        "narHash": "sha256-SsusRFu+VauKnGt8lb9XQk9LPLY0j5qnFnQwBEAdNVo=",
+        "owner": "fzakaria",
+        "repo": "tabc",
+        "rev": "81a1835de9f5d58e736663572b154ddc107d25ba",
+        "type": "github"
+      },
+      "original": {
+        "owner": "fzakaria",
+        "repo": "tabc",
+        "type": "github"
+      }
+    },
+    "tabernetes": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_2",
+        "tabc": "tabc"
+      },
+      "locked": {
+        "lastModified": 1796835368,
+        "narHash": "sha256-aCQoiHroBXC1Lfs30E4NzHhNqqknCHSAqe7Oot8jsUc=",
+        "owner": "fzakaria",
+        "repo": "tabernetes",
+        "rev": "778a61139e0da9aea42e2c20199d6dd487391bd9",
+        "type": "github"
+      },
+      "original": {
+        "owner": "fzakaria",
+        "ref": "main",
+        "repo": "tabernetes",
+        "type": "github"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}
